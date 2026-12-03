@@ -10,8 +10,7 @@ interface Params {
 }
 
 export function generateStaticParams() {
-  // cloud-infrastructure has its own dedicated, richer page.
-  return SERVICES.filter((s) => s.slug !== "cloud-infrastructure").map((s) => ({ slug: s.slug }));
+  return SERVICES.map((s) => ({ slug: s.slug }));
 }
 
 export function generateMetadata({ params }: Params): Metadata {
@@ -20,6 +19,7 @@ export function generateMetadata({ params }: Params): Metadata {
   return {
     title: `${service.title} — Dolese Tech`,
     description: service.tagline,
+    alternates: { canonical: `/services/${service.slug}` },
   };
 }
 
@@ -69,9 +69,17 @@ export default function ServicePage({ params }: Params) {
                   </li>
                 ))}
               </ul>
+              <h3 className="svc-stack-h">See it running</h3>
+              <ul className="svc-proof">
+                {service.proof.map((p) => (
+                  <li key={p.href + p.label}>
+                    <a href={p.href}>{p.label} →</a>
+                  </li>
+                ))}
+              </ul>
               {service.stack && (
                 <>
-                  <h3 className="svc-stack-h">Typical stack</h3>
+                  <h3 className="svc-stack-h">Built with</h3>
                   <div className="svc-stack">
                     {service.stack.map((t) => (
                       <span className="svc-chip" key={t}>{t}</span>

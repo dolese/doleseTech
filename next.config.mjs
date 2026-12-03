@@ -75,10 +75,22 @@ const nextConfig = {
     // Teaching materials and the Exams Composer were retired.
     // Old links and bookmarks land on the home page instead of a dead end.
     const retired = ["/education", "/exams", "/pricing", "/checkout", "/account", "/faq"];
-    return retired.flatMap((path) => [
-      { source: path, destination: "/", permanent: false },
-      { source: `${path}/:rest*`, destination: "/", permanent: false },
-    ]);
+    // Services were narrowed to four; old service pages point to the nearest one.
+    const services = [
+      ["custom-software", "/services/websites-and-web-apps"],
+      ["ai-automation", "/services/ai-assistants"],
+      ["data-analytics", "/services/management-systems"],
+      ["cloud-infrastructure", "/#services"],
+      ["cybersecurity", "/#services"],
+      ["it-consulting", "/#services"],
+    ];
+    return [
+      ...retired.flatMap((path) => [
+        { source: path, destination: "/", permanent: false },
+        { source: `${path}/:rest*`, destination: "/", permanent: false },
+      ]),
+      ...services.map(([slug, destination]) => ({ source: `/services/${slug}`, destination, permanent: true })),
+    ];
   },
   // Handbook chapters are Markdown files imported as plain strings, so they
   // are bundled with the code that renders them — on the site and in the PDF.

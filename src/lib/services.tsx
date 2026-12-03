@@ -1,5 +1,11 @@
 import type { ReactNode } from "react";
 
+/**
+ * What Dolese Tech offers clients. Each service is something Dolese Tech has
+ * already built and runs itself (this site, the AI assistant, mobile-money
+ * checkout, ResultsPortal), so every line here can be shown, not just claimed.
+ * Keep it that way: add a service only once there is working proof of it.
+ */
 export interface Service {
   slug: string;
   title: string;
@@ -8,171 +14,124 @@ export interface Service {
   overview: string;
   includes: string[];
   deliverables: string[];
+  /** Where a visitor can see this kind of work running today. */
+  proof: { label: string; href: string }[];
   stack?: string[];
   icon: ReactNode;
 }
 
 export const SERVICES: Service[] = [
   {
-    slug: "custom-software",
-    title: "Custom Software",
-    desc: "Web apps, APIs, and enterprise platforms — built to your exact requirements with clean, maintainable code.",
-    tagline: "Software built around your business, not the other way round.",
+    slug: "websites-and-web-apps",
+    title: "Websites & Web Apps",
+    desc: "Fast, mobile-friendly websites and web apps that bring in enquiries, with a simple dashboard to follow them up.",
+    tagline: "A website that works for your business, not just one that looks good.",
     overview:
-      "We design and build web and mobile applications, APIs and internal platforms tailored to your exact requirements. Our focus is clean, well-tested, maintainable code that your team can grow with for years.",
+      "We build business websites and web apps that load fast on any phone, show up in search, and turn visitors into enquiries. Every site comes with a contact form and WhatsApp link, and a private dashboard where you see each enquiry and track it from new to won.",
     includes: [
-      "Web and mobile applications",
-      "REST and GraphQL APIs",
-      "Enterprise platforms and internal tools",
-      "System integrations and data migrations",
-      "Ongoing maintenance and support",
+      "Business and organization websites",
+      "Web apps and online tools",
+      "Contact forms, WhatsApp and email notifications",
+      "A private dashboard for enquiries and leads",
+      "Hosting, updates and support after launch",
     ],
     deliverables: [
-      "Clean, documented and maintainable code",
-      "Automated tests and CI/CD pipelines",
-      "Deployment, monitoring and handover",
+      "A site that works well on phones and slow connections",
+      "Search-friendly pages, sitemap and sharing previews",
+      "Your own domain, hosting and email set up",
     ],
-    stack: ["TypeScript", "React / Next.js", "Node.js", "PostgreSQL"],
+    proof: [{ label: "This website and its leads dashboard", href: "/" }],
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Vercel"],
     icon: (
       <svg viewBox="0 0 24 24">
-        <polyline points="16 18 22 12 16 6" />
-        <polyline points="8 6 2 12 8 18" />
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <line x1="8" y1="21" x2="16" y2="21" />
+        <line x1="12" y1="17" x2="12" y2="21" />
       </svg>
     ),
   },
   {
-    slug: "cloud-infrastructure",
-    title: "Cloud Infrastructure",
-    desc: "Architecture, migration, and optimization across AWS, GCP, and Azure — secure and cost-efficient from day one.",
-    tagline: "Secure, scalable and cost-efficient cloud from day one.",
+    slug: "ai-assistants",
+    title: "AI Assistants",
+    desc: "A chat assistant that answers your customers from your own information, and AI that takes repetitive work off your team.",
+    tagline: "Answer customers day and night, and hand the busywork to AI.",
     overview:
-      "We architect, migrate and optimize cloud environments across AWS, GCP and Azure. From a first deployment to a full migration, we build infrastructure that is reliable, secure and easy to operate.",
+      "We put AI to work in your business. A chat assistant on your website answers customers' questions from your own services, prices and policies, any time of day. Behind the scenes, AI can draft documents, summarise messages and handle repetitive steps, with spending limits so the cost never runs away.",
     includes: [
-      "Cloud architecture and design",
-      "Migration to the cloud",
-      "Cost optimization and right-sizing",
-      "Infrastructure as Code",
-      "Monitoring, backups and reliability",
+      "A chat assistant on your website, trained on your information",
+      "Drafting documents, replies and reports",
+      "Multi-step AI workflows that run in the background",
+      "Choice of AI provider (Claude or Gemini)",
+      "Spending limits and usage monitoring",
     ],
     deliverables: [
-      "Documented, reproducible infrastructure",
-      "Reduced and predictable cloud spend",
-      "Monitoring and on-call runbooks",
+      "An assistant that knows your business and says when it does not know",
+      "Clear limits on cost per visitor and per day",
+      "A plain-language guide for your team",
     ],
-    stack: ["AWS", "GCP", "Azure", "Terraform", "Docker", "Kubernetes"],
+    proof: [{ label: "Our own AI assistant", href: "/chat" }],
+    stack: ["Claude", "Gemini", "TypeScript", "PostgreSQL"],
     icon: (
       <svg viewBox="0 0 24 24">
-        <ellipse cx="12" cy="5" rx="9" ry="3" />
-        <path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12" />
-        <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+        <path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z" />
       </svg>
     ),
   },
   {
-    slug: "cybersecurity",
-    title: "Cybersecurity",
-    desc: "Penetration testing, threat modeling, and security architecture that protects your systems before problems arise.",
-    tagline: "Find and fix weaknesses before attackers do.",
+    slug: "mobile-money-payments",
+    title: "Mobile Money Payments",
+    desc: "Let customers pay on your website with M-Pesa, Airtel Money, Mixx by Yas or HaloPesa, with SMS and email receipts.",
+    tagline: "Get paid online the way your customers already pay.",
     overview:
-      "We help you protect your systems and data with authorized security testing and sound security architecture. Every engagement is scoped and approved with you in advance, with clear, actionable findings.",
+      "We connect your website or app to mobile money so customers pay straight from their phone: they enter their number, approve the prompt with their PIN, and the order is confirmed. Receipts go out by SMS or email, and every payment is checked with the provider before it counts.",
     includes: [
-      "Penetration testing (authorized)",
-      "Threat modeling",
-      "Security architecture review",
-      "Vulnerability assessment",
-      "Security awareness training",
+      "M-Pesa, Airtel Money, Mixx by Yas and HaloPesa",
+      "Checkout pages and order tracking",
+      "SMS and email receipts",
+      "Customer accounts with phone or email sign-in",
+      "A sales view for your team",
     ],
     deliverables: [
-      "Prioritized findings with clear remediation",
-      "Re-test to confirm fixes",
-      "Executive and technical reports",
+      "Payments confirmed with the provider, never assumed",
+      "A test mode to try everything before real money moves",
+      "Records of every order and payment",
     ],
+    proof: [{ label: "ResultsPortal's mobile-money billing", href: "/products/resultsportal" }],
+    stack: ["pawaPay", "Beem SMS", "Resend email", "PostgreSQL"],
     icon: (
       <svg viewBox="0 0 24 24">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <rect x="5" y="2" width="14" height="20" rx="2" />
+        <line x1="12" y1="18" x2="12.01" y2="18" />
+        <path d="M9 9h4.5a1.5 1.5 0 0 1 0 3H10.5a1.5 1.5 0 0 0 0 3H15" />
       </svg>
     ),
   },
   {
-    slug: "data-analytics",
-    title: "Data & Analytics",
-    desc: "Pipelines, dashboards, and machine learning systems that turn your data into decisions you can act on.",
-    tagline: "Turn your data into decisions you can act on.",
+    slug: "management-systems",
+    title: "Management Systems",
+    desc: "Records, reports and dashboards for schools, clinics, shops and groups, with each branch's data kept separate.",
+    tagline: "Stop running your organization on paper and spreadsheets.",
     overview:
-      "We build the pipelines, warehouses and dashboards that bring your data together, and the models that help you predict and decide. The result is reporting your team actually trusts and uses.",
+      "We build systems that hold your records in one safe place and produce the reports you need without hand counting: results and report cards for schools, members and contributions for groups, stock and sales for shops. One system can serve many branches, each seeing only its own data.",
     includes: [
-      "Data pipelines and ETL",
-      "Dashboards and reporting",
-      "Data warehousing",
-      "Machine learning models",
-      "Analytics strategy",
+      "Records, forms and import from Excel or CSV",
+      "Print-ready reports and documents",
+      "Dashboards and live figures",
+      "Roles, so each person sees only what they need",
+      "Many branches or schools on one system",
     ],
     deliverables: [
-      "A single, trusted source of truth",
-      "Self-service dashboards",
-      "Documented data models",
+      "Your existing spreadsheets moved in",
+      "Training for your staff",
+      "Backups and support after launch",
     ],
-    stack: ["Python", "SQL", "dbt", "BigQuery / Snowflake"],
+    proof: [{ label: "ResultsPortal, our school results system", href: "/products/resultsportal" }],
+    stack: ["Next.js", "TypeScript", "PostgreSQL"],
     icon: (
       <svg viewBox="0 0 24 24">
         <line x1="18" y1="20" x2="18" y2="10" />
         <line x1="12" y1="20" x2="12" y2="4" />
         <line x1="6" y1="20" x2="6" y2="14" />
-      </svg>
-    ),
-  },
-  {
-    slug: "ai-automation",
-    title: "AI & Automation",
-    desc: "Intelligent workflows and ML-powered systems that save your team time and surface insights automatically.",
-    tagline: "Automate the busywork and put AI to work for your team.",
-    overview:
-      "We design intelligent workflows and integrate AI into your products and operations — from automating manual processes to building assistants and document-processing systems that save real time.",
-    includes: [
-      "Workflow automation",
-      "AI and LLM integration",
-      "Document and data processing",
-      "Chatbots and assistants",
-      "ML-powered product features",
-    ],
-    deliverables: [
-      "Automations with measurable time savings",
-      "Safe, monitored AI integrations",
-      "Clear documentation and handover",
-    ],
-    stack: ["Python", "TypeScript", "LLM APIs", "Vector databases"],
-    icon: (
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" />
-      </svg>
-    ),
-  },
-  {
-    slug: "it-consulting",
-    title: "IT Consulting",
-    desc: "Technology strategy, vendor selection, and roadmapping for teams navigating growth or transformation.",
-    tagline: "A clear technology roadmap for teams that are growing or changing.",
-    overview:
-      "We help leaders make confident technology decisions — setting strategy, choosing the right vendors and tools, and creating a realistic roadmap for growth or transformation.",
-    includes: [
-      "Technology strategy and roadmaps",
-      "Vendor and tool selection",
-      "Architecture and code review",
-      "Team and process advisory",
-      "Digital transformation planning",
-    ],
-    deliverables: [
-      "A prioritized technology roadmap",
-      "Vendor recommendations with trade-offs",
-      "An actionable improvement plan",
-    ],
-    icon: (
-      <svg viewBox="0 0 24 24">
-        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 00-3-3.87" />
-        <path d="M16 3.13a4 4 0 010 7.75" />
       </svg>
     ),
   },

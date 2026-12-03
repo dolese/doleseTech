@@ -13,8 +13,8 @@ export default function Services() {
           </h2>
         </div>
         <p className="section-sub">
-          We cover the full technology stack — so you can work with one team you
-          trust instead of managing five vendors.
+          Four things we build well — and run ourselves every day, in our own
+          products. You can see each one working before you pay for it.
         </p>
       </div>
       <div className="services-grid">

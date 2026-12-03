@@ -1,7 +1,7 @@
 const PILLARS = [
   {
-    title: "Engineering first",
-    desc: "We write code we're proud to put our name on. Quality isn't negotiable, because shortcuts always cost more later.",
+    title: "Built with AI, checked before it ships",
+    desc: "AI lets a small studio build quickly and affordably. It never skips the checking: every feature is tested and tried for real before you see it.",
   },
   {
     title: "Radical transparency",
@@ -19,13 +19,14 @@ export default function About() {
       <div className="about-copy">
         <div className="tag">About</div>
         <h2 className="section-title">
-          Built by engineers,
+          Small studio,
           <br />
-          <strong>for people who ship</strong>
+          <strong>real products</strong>
         </h2>
         <p className="section-sub">
-          Founded in 2024, Dolese Tech is a small team with high standards,
-          building software for organizations that need things done right.
+          Founded in 2024, Dolese Tech is a founder-led studio that builds with
+          AI. The same way of working runs ResultsPortal, SokoPlus and this site
+          every day, so what we build for you is what we already rely on.
         </p>
 
         <div className="about-pillars">

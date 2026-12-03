@@ -7,13 +7,13 @@ import ScrollReveal from "@/components/ScrollReveal";
 export const metadata: Metadata = {
   title: "About — Dolese Tech",
   description:
-    "Dolese Tech builds reliable, scalable technology — and well-organized teaching materials for Tanzania. Built by engineers, for people who ship.",
+    "Dolese Tech is a founder-led studio in Tanzania that builds websites, AI assistants, mobile-money payments and management systems with AI, and tests every feature before it ships.",
 };
 
 const VALUES = [
   {
-    title: "Engineering first",
-    desc: "We write code we're proud to put our name on. Quality isn't negotiable, because shortcuts always cost more later.",
+    title: "Built with AI, checked before it ships",
+    desc: "AI lets a small studio build quickly and affordably. It never skips the checking: every feature is tested and tried for real before you see it.",
   },
   {
     title: "Radical transparency",
@@ -38,11 +38,12 @@ export default function AboutPage() {
           </nav>
           <div className="tag">About</div>
           <h1>
-            Built by engineers, <strong>for people who ship</strong>
+            Small studio, <strong>real products</strong>
           </h1>
           <p className="about-hero-sub">
-            Dolese Tech builds software, cloud systems and data infrastructure for organizations
-            that need things done right. One team, high standards, real outcomes.
+            Dolese Tech is a founder-led studio that builds with AI: websites, AI assistants,
+            mobile-money payments and management systems for businesses, schools and
+            organizations.
           </p>
         </section>
 
@@ -52,21 +53,22 @@ export default function AboutPage() {
             <div className="reveal">
               <h2 className="detail-h2">Our story</h2>
               <p>
-                Founded in 2024, Dolese Tech started as a small team with high standards, taking on
-                the work other teams shied away from — the systems that had to be reliable, secure
-                and built to last.
+                Dolese Tech was founded in 2024 by Selu Doto Isenge. From the start it has been
+                built with AI as the coding partner: Selu sets the direction, checks the work and
+                runs it for real users, and AI does much of the typing.
               </p>
               <p>
-                Those standards haven&apos;t changed: every product we run, from ResultsPortal to
-                SokoPlus, is built and looked after by the same team.
+                That is how a small studio runs ResultsPortal for schools, the SokoPlus
+                marketplace, free programming courses and this site. We are open about it because
+                it is the reason we can build quickly and keep prices fair.
               </p>
             </div>
             <div className="reveal">
               <h2 className="detail-h2">What we do</h2>
               <p>
-                We cover custom software, cloud infrastructure, cybersecurity, data &amp; analytics,
-                AI &amp; automation and IT consulting — so you can work with one team you trust
-                instead of managing five vendors.
+                Four services, each one something we already run ourselves: websites and web
+                apps, AI assistants, mobile-money payments, and management systems for schools,
+                clinics, shops and groups.
               </p>
               <a href="/#services" className="subj-link">Explore our services →</a>
             </div>

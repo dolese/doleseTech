@@ -17,8 +17,8 @@ export default function Hero() {
         Technology that works <strong>as hard as you do</strong>
       </h1>
       <p className="hero-sub">
-        Dolese Tech builds software, cloud systems, and data infrastructure for
-        organizations that need things done right.
+        Websites, AI assistants, mobile-money payments and management systems
+        for businesses, schools and organizations in Tanzania.
       </p>
       <div className="hero-actions">
         <a href="#services" className="btn-filled">See our services</a>
