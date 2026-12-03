@@ -47,6 +47,7 @@ body {
   font-weight: 600;
 }
 .hero h1, h2.section-title { letter-spacing: -.03em; }
+.hero h1, h2.section-title { text-wrap: balance; }
 .serif, .hero h1 strong, h2.section-title strong {
   font-family: var(--font-display);
   font-style: normal;
@@ -108,16 +109,6 @@ body {
 }
 .nav-links a:hover { background: var(--cream-dark); color: var(--text); }
 .nav-right { display: flex; align-items: center; gap: 10px; }
-.nav-chat-link {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 5px;
-  color: var(--navy) !important;
-  font-weight: 500 !important;
-  border: 1px solid var(--border);
-  background: var(--white) !important;
-}
-.nav-chat-link:hover { border-color: var(--navy) !important; background: var(--cream) !important; }
 .nav-cta {
   padding: 9px 20px; border-radius: 100px;
   background: var(--text); color: #fff;
@@ -268,8 +259,10 @@ body {
   font-weight: 400; line-height: 1.07;
   letter-spacing: -.02em;
   color: var(--text);
-  max-width: 900px; margin: 0 auto 28px;
+  max-width: 1000px; margin: 0 auto 28px;
 }
+/* The green phrase always starts its own line, so it never splits as "as | hard". */
+.hero h1 strong { display: block; }
 .hero-sub {
   font-size: 1.2rem; color: var(--text-mid);
   max-width: 540px; margin: 0 auto 48px;
@@ -298,21 +291,32 @@ body {
 }
 .btn-outline:hover { transform: translateY(-1px); border-color: var(--text-muted); box-shadow: var(--shadow-md); }
 
-/* Hero visual — a single calm showcase panel */
-.hero-stage {
-  position: relative;
-  max-width: 900px; margin: 56px auto 0;
-  border-radius: 24px; overflow: hidden;
-  background: linear-gradient(180deg, #fff 0%, #F4F6F8 100%);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-md);
+/* Hero products strip: the products Dolese Tech runs, one tile each. */
+.hero-products {
+  max-width: 1000px; margin: 64px auto 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  text-align: left;
   animation: floatUp .8s cubic-bezier(.22,.61,.36,1) both;
 }
 @keyframes floatUp {
   from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.hero-stage-art { display: block; width: 100%; height: 300px; }
+.hero-product {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 18px; padding: 20px 20px 18px;
+  box-shadow: var(--shadow);
+  text-decoration: none; color: var(--text);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.hero-product:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--text-muted); }
+.hero-product-kicker { font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.hero-product-name { font-size: 1.05rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.hero-product-desc { font-size: .86rem; line-height: 1.5; color: var(--text-mid); }
+.hero-product-go { margin-top: auto; padding-top: 8px; font-size: .82rem; font-weight: 500; color: var(--text-muted); }
+.hero-product:hover .hero-product-go { color: var(--green); }
+@media (prefers-reduced-motion: reduce) { .hero-products { animation: none; } }
 /* ── SECTION BASE ──────────────────────────── */
 /* Full-bleed backgrounds, but content centred and capped at 1200px. */
 section { padding: 96px max(64px, calc((100% - 1200px) / 2)); }
@@ -506,7 +510,15 @@ h2.section-title {
   margin-bottom: 52px; gap: 40px;
 }
 .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.team-grid.is-single { grid-template-columns: minmax(0, 300px); }
+/* One person: heading and card share a row instead of a lone card under it. */
+.team-row.is-single { display: flex; justify-content: space-between; align-items: center; gap: 48px; }
+.team-row.is-single .team-top { margin-bottom: 0; }
+.team-row.is-single .team-grid { grid-template-columns: minmax(0, 420px); flex: 0 1 420px; }
+.team-row.is-single .team-card { display: grid; grid-template-columns: 150px 1fr; align-items: center; }
+.team-row.is-single .team-avatar-wrap { height: 100%; }
+.team-row.is-single .team-info { padding: 20px 24px; }
+.team-row.is-single .t-name { font-size: 1.1rem; }
+.team-row.is-single .t-role { font-size: .9rem; }
 .team-card {
   background: var(--white);
   border: 1px solid var(--border);
@@ -675,11 +687,18 @@ footer {
 }
 
 /* ── SCROLL REVEAL ─────────────────────────── */
+/* Content is visible by default: without JavaScript, in print, and for
+   anything that never scrolls (crawlers, full-page captures). ScrollReveal
+   arms only the elements that start below the viewport, and those alone
+   fade in as they arrive. */
 .reveal {
-  opacity: 0; transform: translateY(22px);
   transition: opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);
 }
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal.reveal-armed { opacity: 0; transform: translateY(22px); }
+.reveal.reveal-armed.is-visible { opacity: 1; transform: translateY(0); }
+@media print {
+  .reveal, .reveal.reveal-armed { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
 /* Stagger siblings within a grid/list for a smoother cascade. */
 .reveal:nth-child(2) { transition-delay: .06s; }
 .reveal:nth-child(3) { transition-delay: .12s; }
@@ -687,7 +706,7 @@ footer {
 .reveal:nth-child(5) { transition-delay: .24s; }
 .reveal:nth-child(6) { transition-delay: .30s; }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { transition: none; opacity: 1; transform: none; }
+  .reveal, .reveal.reveal-armed { transition: none; opacity: 1; transform: none; }
 }
 
 /* ── RESPONSIVE ────────────────────────────── */
@@ -705,8 +724,9 @@ footer {
   .nav-right { gap: 12px; }
   .nav-cta { padding: 9px 18px; }
   .hero { padding: 116px 24px 72px; }
-  .hero-stage { margin-top: 56px; }
-  .hero-stage-art { height: 190px; }
+  .hero-products { margin-top: 48px; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-product { padding: 16px 16px 14px; border-radius: 16px; }
+  .hero-product-desc { display: none; }
   section { padding: 64px 24px; }
   .services-top { flex-direction: column; align-items: flex-start; }
   .services-grid { grid-template-columns: 1fr; }
@@ -716,6 +736,9 @@ footer {
   .product-card .svc-link { opacity: 1; }
   .pp-bars { gap: 8px; height: 150px; }
   .team-grid { grid-template-columns: 1fr 1fr; }
+  .team-row.is-single { flex-direction: column; align-items: stretch; gap: 28px; }
+  .team-row.is-single .team-grid { grid-template-columns: 1fr; flex-basis: auto; }
+  .team-row.is-single .team-card { grid-template-columns: 112px 1fr; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
   .footer-top > .footer-brand { grid-column: 1 / -1; }
   footer { padding: 48px 24px 28px; }

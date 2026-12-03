@@ -14,6 +14,7 @@ const MEMBERS = [
 export default function Team() {
   return (
     <section id="team">
+      <div className={`team-row${MEMBERS.length === 1 ? " is-single" : ""}`}>
       <div className="team-top">
         <div>
           <div className="tag">Team</div>
@@ -22,7 +23,7 @@ export default function Team() {
           </h2>
         </div>
       </div>
-      <div className={`team-grid${MEMBERS.length === 1 ? " is-single" : ""}`}>
+      <div className="team-grid">
         {MEMBERS.map((m) => (
           <div className="team-card reveal" key={m.name}>
             <div className="team-avatar-wrap" style={{ background: m.wrapBg }}>
@@ -39,6 +40,7 @@ export default function Team() {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </section>
   );
