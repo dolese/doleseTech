@@ -113,14 +113,14 @@ const DAY = 24 * HOUR;
  */
 export async function guardAi(
   req: NextRequest,
-  feature: "chat" | "exams",
+  feature: "chat",
   model: string,
   { calls = 1 }: { calls?: number } = {},
 ): Promise<NextResponse | null> {
   const cost = modelWeight(model) * calls;
 
   const perVisitor = await hit(`ai:${feature}:${clientIp(req)}`, {
-    limit: feature === "chat" ? envInt("AI_CHAT_HOURLY_UNITS", 60) : envInt("AI_EXAMS_HOURLY_UNITS", 150),
+    limit: envInt("AI_CHAT_HOURLY_UNITS", 60),
     windowMs: HOUR,
     cost,
   });

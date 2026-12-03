@@ -43,7 +43,7 @@ export function classifyAiError(err: unknown, action = "Generation"): AiErrorRes
     return { status: 502, message: "AI service authentication failed. Please check the API key configuration.", retryable: false };
   }
 
-  // The provider account has run out of credit: nothing the teacher can fix,
+  // The provider account has run out of credit: nothing the visitor can fix,
   // but another provider's model may still work. The details are in the logs.
   if (status === 402 || has(/credit balance|billing|payment required|insufficient.?(funds|credit)/i)) {
     return { status: 503, message: "This AI model is unavailable right now. Please choose a different model, or try again later.", retryable: false };
@@ -55,6 +55,6 @@ export function classifyAiError(err: unknown, action = "Generation"): AiErrorRes
   }
 
   // Anything else: the provider's own message stays in the server log, where
-  // the callers write it; teachers get a plain one.
+  // the callers write it; visitors get a plain one.
   return { status: 500, message: `${action} failed. Please try again.`, retryable: true };
 }

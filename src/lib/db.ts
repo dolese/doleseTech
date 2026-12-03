@@ -2,8 +2,8 @@ import { neon } from "@neondatabase/serverless";
 import { Pool } from "pg";
 
 /**
- * Postgres behind the contact pipeline, the admin inbox, accounts and
- * payments.
+ * Postgres behind the contact pipeline, the admin inbox and the shared rate
+ * limits.
  *
  * Production runs on Neon through its HTTP driver. Neon's driver only speaks
  * to Neon, so any other address — a local Postgres in development or tests —
@@ -11,7 +11,7 @@ import { Pool } from "pg";
  * tagged-template shape, so no caller knows or cares which one it has.
  *
  * Optional by design: with no DATABASE_URL the contact form falls back to the
- * JSONL file store. Accounts and payments need a real database.
+ * JSONL file store.
  */
 
 /** A query as a tagged template: sql`SELECT … WHERE id = ${id}` → rows. */
@@ -79,8 +79,11 @@ export function isDbConfigured(): boolean {
 }
 
 /**
- * Create the table on first use. Cheap enough to run per cold start and it
- * keeps deployment to "set DATABASE_URL" with no migration step to forget.
+ * Create the tables on first use. Tables from earlier features (teachers,
+ * orders, exam_jobs and the like) are no longer created or read, but are
+ * never dropped here: their data stays until someone removes it on purpose.
+ * Cheap enough to run per cold start, and it keeps deployment to "set
+ * DATABASE_URL" with no migration step to forget.
  * The promise is cached so concurrent requests wait on one round trip.
  */
 export function ensureSchema(): Promise<void> {
@@ -104,35 +107,6 @@ export function ensureSchema(): Promise<void> {
         )
       `;
       await sql`CREATE INDEX IF NOT EXISTS leads_created_at_idx ON leads (created_at DESC)`;
-      // Teacher accounts (see teacherAuth.ts). A teacher signs in by phone,
-      // by email, or both; each is unique when present.
-      await sql`
-        CREATE TABLE IF NOT EXISTS teachers (
-          id              TEXT PRIMARY KEY,
-          phone           TEXT UNIQUE,
-          email           TEXT UNIQUE,
-          name            TEXT,
-          created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
-          last_sign_in_at TIMESTAMPTZ
-        )
-      `;
-      // One row per code or link sent. Only a keyed hash of the secret is kept.
-      await sql`
-        CREATE TABLE IF NOT EXISTS sign_in_challenges (
-          id          TEXT PRIMARY KEY,
-          channel     TEXT NOT NULL,
-          target      TEXT NOT NULL,
-          secret_hash TEXT NOT NULL,
-          expires_at  TIMESTAMPTZ NOT NULL,
-          attempts    INTEGER NOT NULL DEFAULT 0,
-          consumed_at TIMESTAMPTZ,
-          created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
-        )
-      `;
-      await sql`CREATE INDEX IF NOT EXISTS sign_in_challenges_target_idx
-                ON sign_in_challenges (channel, target, created_at DESC)`;
-      await sql`CREATE INDEX IF NOT EXISTS sign_in_challenges_secret_idx
-                ON sign_in_challenges (secret_hash)`;
       // Fixed-window counters shared by every serverless instance (see limits.ts).
       await sql`
         CREATE TABLE IF NOT EXISTS rate_limits (
@@ -142,81 +116,6 @@ export function ensureSchema(): Promise<void> {
           PRIMARY KEY (key, window_start)
         )
       `;
-      // Purchases (see orders.ts). The id is the pawaPay deposit id, chosen by
-      // us before the payment is requested, so a payment can never exist
-      // without its order. status: pending | paid | failed | review.
-      await sql`
-        CREATE TABLE IF NOT EXISTS orders (
-          id             TEXT PRIMARY KEY,
-          reference      TEXT NOT NULL UNIQUE,
-          teacher_id     TEXT NOT NULL REFERENCES teachers (id),
-          product        TEXT NOT NULL,
-          description    TEXT NOT NULL,
-          amount         INTEGER NOT NULL CHECK (amount > 0),
-          term           TEXT,
-          phone          TEXT NOT NULL,
-          network        TEXT NOT NULL,
-          status         TEXT NOT NULL DEFAULT 'pending',
-          failure_reason TEXT,
-          provider_txn   TEXT,
-          created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
-          checked_at     TIMESTAMPTZ,
-          paid_at        TIMESTAMPTZ
-        )
-      `;
-      await sql`CREATE INDEX IF NOT EXISTS orders_teacher_idx ON orders (teacher_id, created_at DESC)`;
-      await sql`CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at DESC)`;
-      // Exam papers a teacher can generate (see entitlements.ts): free ones
-      // counted per month, and bought credits that never expire.
-      await sql`
-        CREATE TABLE IF NOT EXISTS paper_balances (
-          teacher_id TEXT PRIMARY KEY REFERENCES teachers (id),
-          month      TEXT NOT NULL DEFAULT '',
-          free_used  INTEGER NOT NULL DEFAULT 0 CHECK (free_used >= 0),
-          credits    INTEGER NOT NULL DEFAULT 0 CHECK (credits >= 0)
-        )
-      `;
-      await sql`
-        CREATE TABLE IF NOT EXISTS paper_usage (
-          id         TEXT PRIMARY KEY,
-          teacher_id TEXT NOT NULL REFERENCES teachers (id),
-          source     TEXT NOT NULL,
-          subject    TEXT,
-          created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-        )
-      `;
-      await sql`CREATE INDEX IF NOT EXISTS paper_usage_created_idx ON paper_usage (created_at DESC)`;
-      // Subject packs, one row per subject per school term bought.
-      await sql`
-        CREATE TABLE IF NOT EXISTS subject_access (
-          teacher_id TEXT NOT NULL REFERENCES teachers (id),
-          subject    TEXT NOT NULL,
-          term       TEXT NOT NULL,
-          order_id   TEXT NOT NULL REFERENCES orders (id),
-          PRIMARY KEY (teacher_id, subject, term)
-        )
-      `;
-      // Exam papers the examining panel is writing in the background (see examAgent/jobs.ts).
-      await sql`
-        CREATE TABLE IF NOT EXISTS exam_jobs (
-          id           TEXT PRIMARY KEY,
-          status       TEXT NOT NULL DEFAULT 'queued',
-          input        JSONB NOT NULL,
-          state        JSONB NOT NULL,
-          error        TEXT,
-          notify_email TEXT,
-          link_origin  TEXT NOT NULL,
-          slices       INTEGER NOT NULL DEFAULT 0,
-          lease_until  TIMESTAMPTZ,
-          created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
-          updated_at   TIMESTAMPTZ NOT NULL DEFAULT now()
-        )
-      `;
-      await sql`CREATE INDEX IF NOT EXISTS exam_jobs_created_at_idx ON exam_jobs (created_at)`;
-      // Who a paper belongs to and which allowance paid for it, once papers are sold.
-      // Added separately: the table was first created without them.
-      await sql`ALTER TABLE exam_jobs ADD COLUMN IF NOT EXISTS teacher_id TEXT`;
-      await sql`ALTER TABLE exam_jobs ADD COLUMN IF NOT EXISTS reservation JSONB`;
     })().catch((err) => {
       // Let the next request try again rather than caching the failure.
       schemaReady = null;

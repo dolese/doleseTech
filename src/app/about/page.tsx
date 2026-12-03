@@ -42,8 +42,7 @@ export default function AboutPage() {
           </h1>
           <p className="about-hero-sub">
             Dolese Tech builds software, cloud systems and data infrastructure for organizations
-            that need things done right — and well-organized teaching materials for Tanzania&apos;s
-            classrooms. One team, high standards, real outcomes.
+            that need things done right. One team, high standards, real outcomes.
           </p>
         </section>
 
@@ -58,9 +57,8 @@ export default function AboutPage() {
                 and built to last.
               </p>
               <p>
-                Those standards haven&apos;t changed. We deliver across the full technology stack, and we&apos;ve extended the same care to
-                education — building schemes of work, lesson plans and lesson notes aligned to
-                Tanzania&apos;s competence-based curriculum.
+                Those standards haven&apos;t changed: every product we run, from ResultsPortal to
+                SokoPlus, is built and looked after by the same team.
               </p>
             </div>
             <div className="reveal">
@@ -104,7 +102,7 @@ export default function AboutPage() {
           <p>Tell us what you&apos;re working on — even a rough idea is a good place to start.</p>
           <div className="hero-actions">
             <a href="/#cta" className="btn-filled">Get in touch</a>
-            <a href="/education" className="btn-outline">Browse education</a>
+            <a href="/#products" className="btn-outline">See our products</a>
           </div>
         </section>
       </main>

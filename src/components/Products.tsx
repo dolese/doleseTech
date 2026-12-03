@@ -101,12 +101,6 @@ export default function Products() {
           <p>Shop physical and digital products from trusted sellers.</p>
           <span className="svc-link">Visit sokoplus.co.tz →</span>
         </a>
-        <a className="product-card reveal" href="/exams">
-          <div className="product-kicker">For teachers</div>
-          <h3>Exams Composer</h3>
-          <p>Generate NECTA-style exam papers and download them as Word documents.</p>
-          <span className="svc-link">Open Exams Composer →</span>
-        </a>
         <a className="product-card reveal" href="/programming">
           <div className="product-kicker">Learn to code</div>
           <h3>Programming Courses</h3>

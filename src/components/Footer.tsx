@@ -20,18 +20,14 @@ export default function Footer() {
         </div>
         <div className="footer-col">
           <h4>Products</h4>
-          <a href="/exams">Exams Composer</a>
           <a href="/products/resultsportal">ResultsPortal</a>
           <a href="https://sokoplus.co.tz">SokoPlus Marketplace</a>
           <a href="/#services">Services</a>
         </div>
         <div className="footer-col">
           <h4>Resources</h4>
-          <a href="/education">Teaching materials</a>
-          <a href="/handbook">IT Handbook</a>
           <a href="/programming">Programming</a>
           <a href="/chat">AI Chat</a>
-          <a href="/faq">FAQs</a>
         </div>
         <div className="footer-col">
           <h4>Company</h4>
@@ -47,10 +43,6 @@ export default function Footer() {
           <a href="/security">Security</a>
         </div>
       </div>
-      <p className="footer-note">
-        Dolese Tech is an independent technology company in Tanzania. It is not part of NECTA or TIE. Exam papers
-        from the Exams Composer are written and checked by AI; read every paper before you use it.
-      </p>
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} Dolese Tech. All rights reserved.</p>
       </div>

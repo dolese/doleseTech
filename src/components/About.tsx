@@ -25,8 +25,7 @@ export default function About() {
         </h2>
         <p className="section-sub">
           Founded in 2024, Dolese Tech is a small team with high standards,
-          building software for organizations that need things done right — and
-          teaching materials for Tanzania&apos;s classrooms.
+          building software for organizations that need things done right.
         </p>
 
         <div className="about-pillars">

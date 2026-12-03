@@ -10,8 +10,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/*.test.ts",
-    "build:handbook": "node scripts/build-handbook.mjs"
+    "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.105.0",
@@ -19,19 +18,13 @@
     "@google/generative-ai": "^0.24.1",
     "@neondatabase/serverless": "^1.1.0",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/functions": "3.9.9",
-    "docx": "^8.5.0",
-    "katex": "^0.16.11",
     "next": "14.2.35",
     "pg": "^8.23.1",
     "pyodide": "^314.0.7",
     "react": "^18",
     "react-dom": "^18",
     "react-markdown": "^9.1.0",
-    "rehype-katex": "^7.0.1",
     "remark-gfm": "^4.0.1",
-    "remark-math": "^6.0.0",
-    "remark-smartypants": "^3.0.3",
     "shiki": "^3.23.0",
     "zod": "^3.23.8"
   },

@@ -25,7 +25,7 @@ const THINK_KEY = "dolese_chat_thinking";
 const SUGGESTIONS = [
   "What services does Dolese Tech offer?",
   "Tell me about cloud infrastructure pricing",
-  "How does the education portal work?",
+  "What does ResultsPortal do for schools?",
   "What technologies do you specialise in?",
 ];
 

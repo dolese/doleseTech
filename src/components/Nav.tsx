@@ -46,8 +46,6 @@ export default function Nav() {
         <a href="/about">About</a>
         <a href="/#process">Process</a>
         <a href="/#team">Team</a>
-        <a href="/education">Education</a>
-        <a href="/exams">Exams</a>
         <a href="/programming">Programming</a>
       </div>
       <div className="nav-right">
@@ -97,8 +95,6 @@ export default function Nav() {
           <a href="/#about" onClick={closeMenu}>About</a>
           <a href="/#process" onClick={closeMenu}>Process</a>
           <a href="/#team" onClick={closeMenu}>Team</a>
-          <a href="/education" onClick={closeMenu}>Education</a>
-          <a href="/exams" onClick={closeMenu}>Exams</a>
           <a href="/programming" onClick={closeMenu}>Programming</a>
         </div>
 

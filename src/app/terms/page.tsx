@@ -3,33 +3,27 @@ import LegalPage, { type LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms of Service — Dolese Tech",
-  description: "The terms that govern your use of the Dolese Tech website and materials.",
+  description: "The terms that govern your use of the Dolese Tech website and services.",
 };
 
 const SECTIONS: LegalSection[] = [
   {
     heading: "Use of our services",
     points: [
-      "You may use our website and teaching materials for lawful educational and professional purposes.",
+      "You may use our website, its lessons and its AI assistant for lawful personal, educational and professional purposes.",
       "You agree not to misuse the website, disrupt its operation, or attempt to gain unauthorised access to our systems.",
-    ],
-  },
-  {
-    heading: "Educational materials",
-    paragraphs: [
-      "Our schemes of work, lesson plans and lesson notes are provided as adaptable templates aligned to the Tanzania (TIE) curriculum. You are responsible for reviewing and adapting each material to your specific class, current syllabus version and school requirements.",
     ],
   },
   {
     heading: "Intellectual property",
     paragraphs: [
-      "The website, its design and original content are owned by Dolese Tech. You may download and adapt the teaching materials for your own teaching; you may not resell or redistribute them as your own product.",
+      "The website, its design and original content are owned by Dolese Tech. You may not resell or redistribute its content as your own product.",
     ],
   },
   {
     heading: "Disclaimers",
     paragraphs: [
-      'Our services and materials are provided "as is" without warranties of any kind. While we aim for accuracy and alignment with the curriculum, we do not guarantee that every material is error-free or fully up to date.',
+      'Our website and services are provided "as is" without warranties of any kind. While we aim for accuracy, we do not guarantee that every page or AI answer is error-free or fully up to date.',
     ],
   },
   {

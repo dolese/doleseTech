@@ -1,5 +1,5 @@
 /**
- * Models offered by the /chat assistant and the /exams composer. Shared by the
+ * Models offered by the /chat assistant. Shared by the
  * UI (model picker) and the API routes (allowlist + provider routing).
  * Two providers: Anthropic (Claude) and Google (Gemini) — each with its own SDK
  * and API key (ANTHROPIC_API_KEY / GEMINI_API_KEY).

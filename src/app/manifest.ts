@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Dolese Tech",
     short_name: "Dolese Tech",
     description:
-      "Dolese Tech — software, cloud infrastructure, cybersecurity, and Tanzania education materials.",
+      "Dolese Tech — software and products built and run in Tanzania.",
     start_url: "/",
     display: "standalone",
     background_color: "#F4F6F8",

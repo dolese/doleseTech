@@ -2,7 +2,6 @@
 // screen points at real work. Copy matches the Products section below.
 const PRODUCTS = [
   { kicker: "Schools", name: "ResultsPortal", desc: "Marks in once; grading, divisions and report cards done for you.", href: "/products/resultsportal", go: "What it does", external: false },
-  { kicker: "Teachers", name: "Exams Composer", desc: "NECTA-style exam papers, ready to download as Word documents.", href: "/exams", go: "Open", external: false },
   { kicker: "Marketplace", name: "SokoPlus", desc: "Physical and digital products from trusted sellers.", href: "https://sokoplus.co.tz", go: "Visit", external: true },
   { kicker: "Learn to code", name: "Programming Courses", desc: "Free lessons in TypeScript, Python, PostgreSQL, JavaScript and Java.", href: "/programming", go: "Start learning", external: false },
 ];

@@ -4,4 +4,4 @@ export const SITE_URL = (process.env.SITE_URL?.trim() || "https://dolese.tech").
 export const SITE_NAME = "Dolese Tech";
 
 export const SITE_DESCRIPTION =
-  "Dolese Tech builds software, cloud systems, and data infrastructure for organizations that need things done right — and teaching materials for Tanzania's classrooms.";
+  "Dolese Tech builds software, cloud systems, and data infrastructure for organizations that need things done right.";

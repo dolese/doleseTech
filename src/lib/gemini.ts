@@ -61,27 +61,3 @@ export async function* geminiStream(
     if (t) yield t;
   }
 }
-
-/**
- * One-shot completion — used by the exam generator. `json` requests strict JSON
- * output. A generous maxOutputTokens is essential for 2.5 models: they spend
- * output budget on internal reasoning, so a small/absent limit makes them finish
- * as MAX_TOKENS with an empty answer.
- */
-export async function geminiComplete(
-  modelId: string,
-  system: string,
-  userText: string,
-  opts: { json?: boolean } = {},
-): Promise<string> {
-  const model = client().getGenerativeModel({ model: modelId, systemInstruction: system });
-  const result = await model.generateContent({
-    contents: [{ role: "user", parts: [{ text: userText }] }],
-    generationConfig: {
-      maxOutputTokens: 8192,
-      temperature: 0.6,
-      ...(opts.json ? { responseMimeType: "application/json" } : {}),
-    },
-  });
-  return extractText(result.response);
-}

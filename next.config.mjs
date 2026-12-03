@@ -72,17 +72,13 @@ const nextConfig = {
     ];
   },
   async redirects() {
-    return [
-      // The composer moved to /exams/write; "paper is ready" links sent
-      // before the move still open the paper (the query string is kept).
-      { source: "/exams", has: [{ type: "query", key: "job" }], destination: "/exams/write", permanent: false },
-    ];
-  },
-  // Handbook chapters are Markdown files imported as plain strings, so they
-  // are bundled with the code that renders them — on the site and in the PDF.
-  webpack(config) {
-    config.module.rules.push({ test: /\.md$/, type: "asset/source" });
-    return config;
+    // Teaching materials, the handbook and the Exams Composer were retired.
+    // Old links and bookmarks land on the home page instead of a dead end.
+    const retired = ["/education", "/exams", "/handbook", "/pricing", "/checkout", "/account", "/faq"];
+    return retired.flatMap((path) => [
+      { source: path, destination: "/", permanent: false },
+      { source: `${path}/:rest*`, destination: "/", permanent: false },
+    ]);
   },
 };
 
