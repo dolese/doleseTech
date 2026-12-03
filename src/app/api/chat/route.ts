@@ -36,6 +36,7 @@ Dolese Tech also builds and runs its own products:
 - ResultsPortal (https://results.dolese.tech): school results management for Tanzanian secondary schools. NECTA grading, points and divisions computed automatically; student import from Excel/CSV with candidate numbers; print-ready report cards and class result sheets; live analytics; one secure portal for many schools with each school's data kept separate. Schools request a portal on the site.
 - SokoPlus (https://sokoplus.co.tz): an online marketplace for physical and digital products.
 - Programming Courses (/programming on this site): free beginner-to-advanced lessons in TypeScript, Python, PostgreSQL, JavaScript and Java, with code that runs in the browser.
+- IT Handbook (/handbook on this site): free chapters on computer essentials, HTML and CSS, JavaScript, databases with SQL, Python, C++, staying safe online, and Git and GitHub.
 
 Dolese Tech no longer offers teaching materials, subject packs or an exam-paper composer; if asked, say so plainly.
 

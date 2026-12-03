@@ -10,7 +10,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/*.test.ts"
+    "test": "node --import tsx --test tests/*.test.ts",
+    "build:handbook": "node scripts/build-handbook.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.105.0",
@@ -25,6 +26,7 @@
     "react-dom": "^18",
     "react-markdown": "^9.1.0",
     "remark-gfm": "^4.0.1",
+    "remark-smartypants": "^3.1.0",
     "shiki": "^3.23.0",
     "zod": "^3.23.8"
   },
